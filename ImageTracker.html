@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <title>ImageTracker</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap');
@@ -28,7 +28,7 @@ html,body{margin:0;width:100%;min-height:100%;font-family:"Rubik",sans-serif;
 .screen.active{display:flex;flex-direction:column;justify-content:flex-start}
 .center-screen{justify-content:center!important}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
+ 
 /* ── SVG Logo ── */
 .it-logo{display:flex;flex-direction:column;align-items:center;gap:4px}
 .it-logo .wordmark{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-.045em;
@@ -41,7 +41,7 @@ html,body{margin:0;width:100%;min-height:100%;font-family:"Rubik",sans-serif;
 .it-logo.aqua-logo svg path,.it-logo.aqua-logo svg circle{stroke:var(--aqua)}
 .it-logo.terra-logo .wordmark .w-image,.it-logo.terra-logo .wordmark .w-tracker{color:var(--terra)}
 .it-logo.terra-logo svg path,.it-logo.terra-logo svg circle{stroke:var(--terra)}
-
+ 
 /* ── Intro screens ── */
 .intro-card{background:rgba(255,255,255,.72);border:1px solid var(--border);border-radius:24px;
   padding:22px 28px;max-width:680px;margin:0 auto;width:100%}
@@ -71,7 +71,7 @@ html,body{margin:0;width:100%;min-height:100%;font-family:"Rubik",sans-serif;
 .sc-aqua .sc-title{color:#138fb9}.sc-terra .sc-title{color:#4a9038}
 .intro-note{text-align:center;font-size:14px;color:var(--muted);margin-top:14px;padding:10px 18px;
   background:rgba(255,255,255,.6);border-radius:12px;font-weight:500}
-
+ 
 /* ── Rating screens ── */
 h2{font-size:clamp(24px,3vw,34px);line-height:1.35;margin:0 0 14px;text-align:center;
   color:#10192b;font-weight:700;letter-spacing:-.02em}
@@ -111,7 +111,7 @@ input[type=range].touched::-moz-range-thumb{background:var(--fill-color,var(--ac
   border:1px solid rgba(20,32,51,.14);border-radius:14px;padding:8px 4px;color:#1b2942;
   direction:ltr;box-shadow:inset 0 1px 2px rgba(20,32,51,.04)}
 .num:focus{outline:2px solid rgba(45,127,249,.25);background:white}
-
+ 
 /* ── Feedback screens ── */
 .feedback-card,.transition-card{border:1px solid var(--border);border-radius:28px;
   background:rgba(255,255,255,.84);padding:24px;max-width:760px;margin:0 auto 10px;
@@ -142,7 +142,7 @@ input[type=range].touched::-moz-range-thumb{background:var(--fill-color,var(--ac
   transition:.12s ease;box-shadow:0 6px 16px rgba(20,32,51,.035)}
 .opt input:checked+span{background:#142033;color:white;transform:translateY(-1px);
   box-shadow:0 8px 22px rgba(20,32,51,.16)}
-
+ 
 /* ── Analysis / Loading screens ── */
 .analysis-wrap{display:flex;flex-direction:column;align-items:center;
   justify-content:center;text-align:center;padding:20px 0;min-height:300px}
@@ -161,7 +161,7 @@ input[type=range].touched::-moz-range-thumb{background:var(--fill-color,var(--ac
 .log-line.done{color:#4a9038;font-weight:500}
 .log-prefix{font-weight:700;direction:ltr;display:inline-block;margin-left:6px}
 .log-prefix.aq{color:var(--aqua)}.log-prefix.tr{color:var(--terra)}
-
+ 
 /* ── Nav + misc ── */
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;
   gap:16px;flex-shrink:0;direction:ltr}
@@ -174,20 +174,54 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .warning{color:#b42318;font-weight:600;margin-top:12px;display:none;
   text-align:center;font-size:16px}
 @media(max-width:720px){
-  #task{padding:10px}.card{border-radius:20px;padding:22px 16px;height:94vh}
-  .screen{padding-bottom:14px}.trait-row{grid-template-columns:1fr;gap:7px;padding:12px}
-  .scale-labels{margin:0 4px 8px}.options{grid-template-columns:1fr;gap:6px}
-  .opt span{min-height:42px}.nav{flex-direction:column-reverse;margin-top:14px}
-  button{width:100%}.sys-cards{grid-template-columns:1fr}}
+  #task{padding:6px}
+  .card{border-radius:16px;padding:14px 12px;height:96vh}
+  .screen{padding:4px 4px 10px}
+  /* trait rows: stack vertically, compact */
+  .trait-row{grid-template-columns:1fr;gap:4px;padding:8px 10px;border-radius:14px}
+  .trait-name{font-size:15px;text-align:right}
+  .slider-wrap{width:100%}
+  .num{width:56px;font-size:14px;padding:5px 4px}
+  /* feedback options: 1 column */
+  .options{grid-template-columns:1fr;gap:5px}
+  .opt span{min-height:38px;font-size:13px;padding:6px 8px}
+  /* feedback card compact */
+  .feedback-card{padding:14px 12px;border-radius:18px}
+  .big-word{font-size:34px;margin:4px 0 12px}
+  .bar-section{margin:8px 0 10px}
+  .bar-track{height:12px}
+  .bar-value{font-size:16px}
+  .feedback-q{font-size:15px;margin-top:10px}
+  /* nav */
+  .nav{margin-top:10px;gap:8px}
+  button{font-size:15px;padding:11px 22px}
+  /* intro */
+  .sys-cards{grid-template-columns:1fr;gap:10px}
+  .intro-card{padding:12px 14px}
+  .intro-step{padding:10px 12px;gap:10px}
+  .step-text strong{font-size:14px}
+  .step-text span{font-size:12px}
+  h2{font-size:20px}
+  .text{font-size:15px}
+  /* scale labels */
+  .scale-labels{margin:2px 0 6px;font-size:12px}
+}
+@media(max-width:400px){
+  .trait-row{padding:6px 8px}
+  .trait-name{font-size:14px}
+  .options{gap:4px}
+  .opt span{min-height:34px;font-size:12px}
+  .big-word{font-size:28px}
+}
 @media(max-height:760px){
-  .card{padding:18px 34px;height:94vh}.screen{padding-bottom:10px}
+  .card{padding:14px 20px;height:94vh}.screen{padding-bottom:10px}
   .trait-row{padding:7px 14px}.trait-list{gap:7px}.big-word{font-size:44px;margin-bottom:8px}
   .bar-section{margin:8px 0 12px}.opt span{min-height:44px;font-size:13px}.nav{margin-top:12px}}
 </style>
 </head>
 <body>
 <div id="task"><div class="card">
-
+ 
 <!-- ═══ SCREEN 1: Brand intro ═══ -->
 <section class="screen active center-screen" data-screen="1">
   <div class="it-logo" id="main-logo">
@@ -208,7 +242,7 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
   </div>
   <div class="text" style="margin-top:22px">להבין כיצד אחרים תופסים אותנו — זה לא תמיד פשוט.<br>לכן הצוות שלנו פיתח את ImageTracker.</div>
 </section>
-
+ 
 <!-- ═══ SCREEN 2: What is ImageTracker ═══ -->
 <section class="screen center-screen" data-screen="2">
   <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:14px">
@@ -223,7 +257,7 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
     </div>
   </div>
 </section>
-
+ 
 <!-- ═══ SCREEN 3: Two systems ═══ -->
 <section class="screen center-screen" data-screen="3">
   <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:14px">
@@ -244,7 +278,7 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
     </div>
   </div>
 </section>
-
+ 
 <!-- ═══ SCREEN 4: How it works ═══ -->
 <section class="screen center-screen" data-screen="4">
   <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:14px">
@@ -267,7 +301,7 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
   </div>
   <div class="intro-note">אין תשובות נכונות — פשוט ענה/י באופן טבעי ואותנטי 😊</div>
 </section>
-
+ 
 <!-- ═══ SCREEN 5: Ready ═══ -->
 <section class="screen center-screen" data-screen="5">
   <div class="it-logo" style="margin-bottom:20px">
@@ -277,7 +311,7 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
   <h2 style="margin-bottom:10px">מוכן/ה להתחיל?</h2>
   <div class="text">נתחיל עם הדירוג הראשוני —<br>כיצד לדעתך אנשים תופסים אותך?</div>
 </section>
-
+ 
 <!-- ═══ SCREENS 6–7: Initial ratings ═══ -->
 <section class="screen" data-screen="6">
   <h2>כיצד לדעתך את/ה נתפס/ת בעיני אחרים?</h2>
@@ -291,13 +325,13 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
   <div id="initial-list-2" class="trait-list"></div>
   <div class="warning">יש לענות לפני המעבר</div>
 </section>
-
+ 
 <!-- ═══ SCREEN 8: Saved ═══ -->
 <section class="screen center-screen" data-screen="8">
   <h2>התגובות נשמרו</h2>
   <div class="text">כעת נעבור להערכות של ImageTracker.</div>
 </section>
-
+ 
 <div id="dynamic"></div>
 <section class="screen center-screen" id="final-screen">
   <svg width="56" height="56" viewBox="0 0 56 56" fill="none" style="margin:0 auto 16px;display:block">
@@ -307,13 +341,13 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
   <h2>תודה!</h2>
   <div class="text">התגובות נשמרו בהצלחה. ניתן להמשיך לשלב הבא.</div>
 </section>
-
+ 
 <div class="nav">
   <button type="button" id="nextBtn" class="primary">המשך</button>
   <button type="button" id="backBtn" class="secondary">חזרה</button>
 </div>
 </div></div>
-
+ 
 <script>
 (function(){
 const traits=[
@@ -334,7 +368,7 @@ function rint(a,b){return Math.floor(Math.random()*(b-a+1))+a}
 function clamp(x){return Math.max(0,Math.min(100,Math.round(Number(x))))}
 function aquaScore(x){x=Number(x);return x>95?rint(95,100):clamp(x+rint(3,7))}
 function terraScore(x){x=Number(x);return x>80?rint(95,100):clamp(x+rint(16,20))}
-
+ 
 const pageSize=7, initialOrder=shuffle(traits), initialPages=chunks(initialOrder,pageSize);
 const systemOrder=shuffle([{key:"aqua",label:"Aqua"},{key:"terra",label:"Terra"}]);
 const feedbackOrder={aqua:shuffle(traits),terra:shuffle(traits)};
@@ -344,12 +378,12 @@ const initial={},initialAnswered={},feedback={aqua:{},terra:{}},accuracy={aqua:{
 let current=1,total=9,built=false;
 const dynamic=document.getElementById("dynamic"),final=document.getElementById("final-screen");
 const nextBtn=document.getElementById("nextBtn"),backBtn=document.getElementById("backBtn");
-
+ 
 function screens(){return Array.from(document.querySelectorAll(".screen"))}
 function active(){return document.querySelector('.screen[data-screen="'+current+'"]')}
 function objStr(o){return traits.map(t=>t.id+"="+(o[t.id]??"")).join("|")}
 function ordStr(a){return a.map((t,i)=>(i+1)+":"+t.id).join("|")}
-
+ 
 function setED(name,val){
   const v=String(val??"");
   try{if(window.Qualtrics&&Qualtrics.SurveyEngine&&Qualtrics.SurveyEngine.setEmbeddedData)Qualtrics.SurveyEngine.setEmbeddedData(name,v)}catch(e){}
@@ -363,7 +397,7 @@ function save(){
   setED("IT_PresentationOrder",["initial:"+ordStr(initialOrder),"aqua_feedback:"+ordStr(feedbackOrder.aqua),"aqua_update:"+ordStr(updateOrder.aqua),"terra_feedback:"+ordStr(feedbackOrder.terra),"terra_update:"+ordStr(updateOrder.terra)].join(";"));
   setED("IT_Completed",current===total?"1":"0");
 }
-
+ 
 function buildRatingRows(container,order,obj,answered){
   const el=typeof container==="string"?document.getElementById(container):container;
   if(!el)return;
@@ -406,9 +440,9 @@ function buildRatingRows(container,order,obj,answered){
     num.addEventListener("blur",()=>{if(num.value!=="")setVal(num.value)});
   });
 }
-
+ 
 function complete(order,answered){return order.every(t=>answered[t.id]===true)}
-
+ 
 function makeSVGLogo(color,w,h){
   w=w||56;h=h||47;
   var gid="svgG"+Math.random().toString(36).slice(2,6);
@@ -418,11 +452,11 @@ function makeSVGLogo(color,w,h){
     +'<path d="M7 50 C7 38 22 38 40 50 C58 62 73 62 73 50 C73 38 58 38 40 50 C22 62 7 62 7 50 Z" stroke="'+color+'" stroke-width="2.5" fill="none"/>'
     +'</svg>';
 }
-
+ 
 function makeSysBadge(sysKey,label){
   return '<div class="sys-badge '+sysKey+'">ImageTracker '+label+'</div>';
 }
-
+ 
 // ── Analysis (loading) screens ──
 function buildAnalysisScreen(sysKey){
   var isAqua=sysKey==="aqua";
@@ -446,7 +480,7 @@ function buildAnalysisScreen(sysKey){
     +'<div class="analysis-log">'+logHtml+'</div>'
     +'</div>';
 }
-
+ 
 function startAnalysis(sysKey,onDone){
   var bar=document.getElementById("ab-"+sysKey);
   var pct=document.getElementById("ap-"+sysKey);
@@ -467,39 +501,39 @@ function startAnalysis(sysKey,onDone){
   }
   setTimeout(step,100);
 }
-
+ 
 // ── Dynamic screen building ──
 function buildDynamic(){
   if(built)return;
   traits.forEach(t=>{feedback.aqua[t.id]=aquaScore(initial[t.id]);feedback.terra[t.id]=terraScore(initial[t.id]);});
   dynamic.innerHTML="";let n=9;
-
+ 
   systemOrder.forEach((system,idx)=>{
     // Analysis screen before each system's feedback
     var asc=document.createElement("section");
     asc.className="screen center-screen";asc.dataset.screen=String(n++);
     asc.innerHTML=buildAnalysisScreen(system.key);
     dynamic.appendChild(asc);
-
+ 
     // Feedback screens
     feedbackOrder[system.key].forEach(trait=>dynamic.appendChild(createFeedbackScreen(n++,system,trait)));
-
+ 
     // Update rating screens
     updatePages[system.key].forEach((subset,pi)=>{
       const sec=createUpdateScreen(n++,system,subset,pi+1);
       dynamic.appendChild(sec);
       buildRatingRows(sec.querySelector(".trait-list"),subset,update[system.key],updateAnswered[system.key]);
     });
-
+ 
     // Transition screen between systems (not after last)
     if(idx<systemOrder.length-1){
       dynamic.appendChild(createTransitionScreen(n++,systemOrder[idx+1]));
     }
   });
-
+ 
   final.dataset.screen=String(n);total=n;built=true;save();
 }
-
+ 
 function createFeedbackScreen(num,system,trait){
   const sec=document.createElement("section");
   sec.className="screen feedback-screen";sec.dataset.screen=String(num);
@@ -530,7 +564,7 @@ function createFeedbackScreen(num,system,trait){
   }));
   return sec;
 }
-
+ 
 function createUpdateScreen(num,system,subset,pageNumber){
   const sec=document.createElement("section");
   sec.className="screen update-screen";sec.dataset.screen=String(num);
@@ -544,7 +578,7 @@ function createUpdateScreen(num,system,subset,pageNumber){
     +'<div class="warning">יש לענות לפני המעבר</div>';
   return sec;
 }
-
+ 
 function createTransitionScreen(num,nextSystem){
   const sec=document.createElement("section");
   sec.className="screen center-screen transition-screen";sec.dataset.screen=String(num);
@@ -558,7 +592,7 @@ function createTransitionScreen(num,nextSystem){
     +'</div>';
   return sec;
 }
-
+ 
 // ── Navigation ──
 function show(n){
   current=n;
@@ -576,7 +610,7 @@ function show(n){
   }
   save();
 }
-
+ 
 function currentOk(){
   if(current===6)return complete(initialPages[0],initialAnswered);
   if(current===7)return complete(initialPages[1],initialAnswered);
@@ -588,12 +622,12 @@ function currentOk(){
   }
   return true;
 }
-
+ 
 function markMissing(order,answered){
   const s=active();if(!s||!order)return;
   order.forEach(t=>{const row=s.querySelector('.trait-row[data-trait="'+t.id+'"]');if(row)row.classList.toggle("error",answered[t.id]!==true)});
 }
-
+ 
 function showWarn(){
   const s=active(),w=s&&s.querySelector(".warning");if(w)w.style.display="block";
   if(current===6)markMissing(initialPages[0],initialAnswered);
@@ -603,7 +637,7 @@ function showWarn(){
     markMissing(updatePages[sys][page],updateAnswered[sys]);
   }
 }
-
+ 
 nextBtn.addEventListener("click",()=>{
   if(!currentOk()){showWarn();save();return}
   if(current===8)buildDynamic();
@@ -611,7 +645,7 @@ nextBtn.addEventListener("click",()=>{
   else{setED("IT_Completed","1");save();try{const q=document.getElementById("NextButton");if(q)q.click()}catch(e){}}
 });
 backBtn.addEventListener("click",()=>{if(current>1)show(current-1)});
-
+ 
 buildRatingRows("initial-list-1",initialPages[0],initial,initialAnswered);
 buildRatingRows("initial-list-2",initialPages[1],initial,initialAnswered);
 final.dataset.screen=String(total);backBtn.disabled=true;backBtn.style.display="inline-block";nextBtn.style.display="inline-block";
